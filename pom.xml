@@ -66,6 +66,12 @@
           <artifactId>spring-boot-starter-test</artifactId>
           <scope>test</scope>
       </dependency>
+<!--      AOP（仅测试用：BeanInjectAopTest 验证切面日志需要 aspectj 注解支持）-->
+      <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-aop</artifactId>
+          <scope>test</scope>
+      </dependency>
 
   </dependencies>
 </project>

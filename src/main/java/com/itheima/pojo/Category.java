@@ -1,5 +1,7 @@
 package com.itheima.pojo;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotEmpty;
 
 import java.time.LocalDateTime;
@@ -10,9 +12,12 @@ public class Category {
     private String categoryName;//分类名称
     @NotEmpty
     private String categoryAlias;//分类别名
-    private Integer createUser;//创建人ID
-    private LocalDateTime createTime;//创建时间
 
+    private Integer createUser;//创建人ID
+    @JsonFormat(pattern = "yyyy-mm-dd HH:mm:ss")
+    private LocalDateTime createTime;//创建时间
+    @JsonFormat(pattern = "yyyy-mm-dd HH:mm:ss")
+    private LocalDateTime updateTime;//更新时间
     public Integer getId() {
         return id;
     }
@@ -61,5 +66,5 @@ public class Category {
         this.updateTime = updateTime;
     }
 
-    private LocalDateTime updateTime;//更新时间
+
 }

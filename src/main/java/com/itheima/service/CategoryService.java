@@ -13,4 +13,7 @@ public interface CategoryService {
 
     //根据id查询分类信息
     Category findById(Integer id);
+
+    //更新文章列表
+    void update(Category category);
 }

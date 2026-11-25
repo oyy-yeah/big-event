@@ -16,4 +16,7 @@ public interface CategoryService {
 
     //更新文章列表
     void update(Category category);
+
+    //删除
+    void delete(Integer id);
 }

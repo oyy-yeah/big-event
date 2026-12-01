@@ -4,6 +4,9 @@ import com.itheima.utils.JwtUtil;
 import com.itheima.utils.ThreadLocalUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -12,6 +15,8 @@ import java.util.Map;
 
 @Component
 public class LoginInterceptor implements HandlerInterceptor {
+    @Autowired
+    private StringRedisTemplate stringRedisTemplate;
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         // 1. 获取请求头中的 Authorization
@@ -30,6 +35,13 @@ public class LoginInterceptor implements HandlerInterceptor {
 
         // 4. 开始验证令牌
         try {
+            ValueOperations<String, String> operations = stringRedisTemplate.opsForValue();
+            String redisToKen = operations.get(token);
+
+            if (redisToKen == null ) {
+                throw new RuntimeException();
+            }
+
             Map<String, Object> claims = JwtUtil.parseToken(token);
             //业务数据放到threadlocal中
             ThreadLocalUtil.set(claims);

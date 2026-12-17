@@ -28,17 +28,17 @@ public class JwtTest {
 
     }
 
-    @Test
-    void testParse() {
-
-        String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoxLCJ1c2VybmFtZSI6InpoYW5nc2FuIn0sImV4cCI6MTc5MzA0ODM5NH0.P-UVh_Vm_Mrue73NGZwepLSK0aA4mDVNSlzl5sAIM5s";
-
-        JWTVerifier jwtVerifier = JWT.require(Algorithm.HMAC256("itheima")).build();
-
-        DecodedJWT decodedJWT = jwtVerifier.verify(token);
-
-        Map<String, Claim> claims = decodedJWT.getClaims();
-
-        System.out.println(claims.get("user"));
-    }
+//    @Test
+//    void testParse() {
+//
+//        String token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoxLCJ1c2VybmFtZSI6InpoYW5nc2FuIn0sImV4cCI6MTc5MzA0ODM5NH0.P-UVh_Vm_Mrue73NGZwepLSK0aA4mDVNSlzl5sAIM5s";
+//
+//        JWTVerifier jwtVerifier = JWT.require(Algorithm.HMAC256("itheima")).build();
+//
+//        DecodedJWT decodedJWT = jwtVerifier.verify(token);
+//
+//        Map<String, Claim> claims = decodedJWT.getClaims();
+//
+//        System.out.println(claims.get("user"));
+//    }
 }

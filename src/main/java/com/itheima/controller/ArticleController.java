@@ -17,13 +17,21 @@ import java.util.Map;
 public class ArticleController {
     @Autowired
     private ArticleSrevice articleSrevice;
-
+    //新增文章列表
     @PostMapping
     public Result add(@RequestBody @Validated Article article){
         articleSrevice.add(article);
         return Result.success();
     }
 
+    //更新文章列表
+    @PutMapping
+    public Result update(@RequestBody @Validated Article article){
+        articleSrevice.update(article);
+        return Result.success();
+    }
+
+    //查询文章列表
     @GetMapping
     public Result<PageBean<Article>> list(
             Integer pageNum,
@@ -33,6 +41,13 @@ public class ArticleController {
     ){
         PageBean<Article> pb = articleSrevice.list(pageNum,pageSize,categoryId,state);
         return Result.success(pb);
+    }
+
+    //删除文章列表
+    @DeleteMapping
+    public Result delete(Integer id){
+        articleSrevice.delete(id);
+        return Result.success();
     }
 
 }

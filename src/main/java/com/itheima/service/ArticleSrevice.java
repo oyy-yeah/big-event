@@ -9,4 +9,10 @@ public interface ArticleSrevice {
 
     //条件分页列表查询
     PageBean<Article> list(Integer pageNum, Integer pageSize, Integer categoryId, String state);
+
+    //更新文章
+    void update(Article article);
+
+    //删除文章
+     void delete(Integer id);
 }

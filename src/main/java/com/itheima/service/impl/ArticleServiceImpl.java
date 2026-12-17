@@ -50,4 +50,15 @@ public class ArticleServiceImpl implements ArticleSrevice {
 
         return pb;
     }
+
+    @Override
+    public void update(Article article) {
+        article.setUpdateTime(LocalDateTime.now());
+        articleMapper.update(article);
+    }
+
+    @Override
+    public void delete(Integer id) {
+        articleMapper.delete(id);
+    }
 }
